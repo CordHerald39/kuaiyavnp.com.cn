@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快鸭加速器官网 - 加速器线路实测与配置教程 | qkuaikuaiya.cn</title>
+<meta name="description" content="快鸭加速器官网信息站：整理快鸭加速器最新线路实测数据、客户端下载与配置教程、套餐价格对比、常见报错处理方法，帮你判断这条线路适不适合自己的网络环境。">
+<meta name="keywords" content="快鸭加速器,快鸭加速器官网,快鸭加速器怎么样,快鸭加速器教程,网络加速器,机场推荐,流媒体解锁,快鸭加速器价格">
+<meta name="author" content="快鸭加速器编辑部">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://qkuaikuaiya.cn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="快鸭加速器">
+<meta property="og:title" content="快鸭加速器官网 - 加速器线路实测与配置教程">
+<meta property="og:description" content="线路实测、配置教程、价格拆解、报错排查，一站看完再决定要不要买。">
+<meta property="og:url" content="https://qkuaikuaiya.cn/">
+<meta property="og:image" content="https://qkuaikuaiya.cn/images/og-cover.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e8471c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23e8471c'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E快%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://qkuaikuaiya.cn/#org",
+      "name": "快鸭加速器",
+      "url": "https://qkuaikuaiya.cn/",
+      "logo": "https://qkuaikuaiya.cn/images/og-cover.svg",
+      "description": "提供网络加速器线路实测、配置教程与问题排查的技术信息站。"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://qkuaikuaiya.cn/#website",
+      "url": "https://qkuaikuaiya.cn/",
+      "name": "快鸭加速器",
+      "inLanguage": "zh-CN",
+      "publisher": { "@id": "https://qkuaikuaiya.cn/#org" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://qkuaikuaiya.cn/blog.html?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "快鸭加速器是什么，和普通 VPN 有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "快鸭加速器属于订阅制的网络加速服务，通过客户端把流量转发到海外中转节点，区别主要在于它同时提供多协议订阅、分流规则和流媒体解锁，而不是单一的全量 VPN 隧道。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "快鸭加速器支持哪些设备？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Windows、macOS、Android、iOS 都有对应客户端，Linux 与路由器可以通过 Clash、sing-box 内核导入订阅链接使用。同账号默认限制同时在线设备数量。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "高峰期速度掉得厉害怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "优先切换到 IEPL 专线分组，避开普通中转节点；同时在客户端开启 URL-Test 自动测速，并确认本地宽带本身没有跑满，路由器无线频段尽量使用 5GHz。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "快鸭加速器可以看流媒体吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "流媒体分组会对部分平台做线路适配，但各平台风控策略随时调整，能否稳定 4K 取决于当期节点状态，建议先买短周期套餐实测再决定续费时长。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "订阅链接能不能分享给朋友？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "订阅链接等价于账号凭证，多人共用会触发并发设备限制甚至风控封禁。需要多人使用时选择支持更多在线设备数的套餐，而不是共享同一条订阅。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<div class="topbar">
+  <div class="container">
+    <div>快鸭加速器 · 线路实测站 · 数据更新于 <span data-year>2026</span> 年 11 月</div>
+    <div class="topbar-right">
+      <a href="speedtest.html">今日节点延迟榜</a>
+      <a href="tutorial.html">新手 5 分钟上手</a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-logo" aria-hidden="true">快</span>
+      <span>快鸭加速器<small>KUAIYA ACCELERATOR</small></span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="active">首页</a></li>
+      <li><a href="pricing.html">套餐价格</a></li>
+      <li><a href="speedtest.html">线路实测</a></li>
+      <li><a href="tutorial.html">配置教程</a></li>
+      <li><a href="review.html">使用评测</a></li>
+      <li><a href="blog.html">文章中心</a></li>
+      <li><a href="pricing.html" class="nav-cta">选套餐 →</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- 英雄区 -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badges">
+          <span class="pill">IEPL 专线分组</span>
+          <span class="pill blue">流媒体原生解锁</span>
+          <span class="pill green">工单平均 12 分钟响应</span>
+        </div>
+        <h1>把<em>快鸭加速器</em>的真实表现<br>摊开给你看</h1>
+        <p class="hero-lead">
+          不吹参数，只摆数据。我们把快鸭加速器的节点延迟、晚高峰掉速、流媒体解锁情况、
+          客户端上手难度全部实测一遍，再写清楚它适合什么人、不适合什么人。
+          看完这篇，你大概能省下三次试错的订阅费。
+        </p>
+        <div class="hero-actions">
+          <a href="pricing.html" class="btn btn-primary">查看套餐与价格</a>
+          <a href="speedtest.html" class="btn btn-ghost">看今日实测数据</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>128</strong> 个可选节点</div>
+          <div><strong>3</strong> 个专线分组</div>
+          <div><strong>5</strong> 端同时在线</div>
+          <div><strong>7×24</strong> 工单支持</div>
+        </div>
+      </div>
+
+      <aside class="speed-card" aria-label="演示测速面板">
+        <div class="speed-card-head">
+          <span><i class="speed-dot"></i>示例面板 · 演示数据</span>
+          <span>HK-Premium-03</span>
+        </div>
+        <div class="speed-big">
+          <span class="num" id="demoSpeed">486</span>
+          <span class="unit">Mbps 下行</span>
+        </div>
+        <p class="speed-note">基于 1000M 家庭宽带、晚 21:00 时段测得（示意）</p>
+        <div class="bars" aria-hidden="true">
+          <i style="height:42%"></i><i style="height:66%"></i><i style="height:58%"></i>
+          <i style="height:78%"></i><i style="height:70%"></i><i style="height:88%"></i>
+          <i style="height:62%"></i><i style="height:94%"></i><i style="height:81%"></i>
+          <i style="height:73%"></i><i style="height:90%"></i><i style="height:68%"></i>
+        </div>
+        <div class="speed-grid">
+          <div><b>28ms</b><span>平均延迟</span></div>
+          <div><b>0.3%</b><span>丢包率</span></div>
+          <div><b>4K</b><span>流媒体</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>香港 IEPL 晚高峰实测下行 486Mbps</span>
+      <span>日本东京节点解锁日区流媒体</span>
+      <span>新加坡中转 4K 无缓冲</span>
+      <span>Windows 客户端一键导入订阅</span>
+      <span>iOS 支持 Shadowrocket / sing-box</span>
+      <span>香港 IEPL 晚高峰实测下行 486Mbps</span>
+      <span>日本东京节点解锁日区流媒体</span>
+      <span>新加坡中转 4K 无缓冲</span>
+      <span>Windows 客户端一键导入订阅</span>
+      <span>iOS 支持 Shadowrocket / sing-box</span>
+    </div>
+  </div>
+
+  <!-- 广告位 1 -->
+  <div class="container">
+    <a class="ad-slot" href="pricing.html" rel="nofollow sponsored">
+      <div class="ad-slot-inner">
+        <div>
+          <p class=\"ad-title\">限时体验：快鸭加速器 7 天试用包</p>
+          <p>60GB 流量 + 全节点，无需年付即可先跑一遍自己的常用网站。</p>
+        </div>
+        <span class="btn btn-primary btn-sm">领取试用 →</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- 核心能力 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Why Kuaiya</span>
+        <h2>六个真正影响体验的维度</h2>
+        <p>加速器好不好用，最后都落在延迟、稳定性、解锁、协议、客户端和售后这六件事上。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card" data-reveal>
+          <div class="card-icon">⚡</div>
+          <h3>专线优先，晚高峰不塌</h3>
+          <p>香港、日本、新加坡各设一条 IEPL 专线分组，走内网直连不绕公网，20:00–23:00 的掉速幅度约为普通中转的三分之一。</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">🎬</div>
+          <h3>流媒体单独分组</h3>
+          <p>流媒体节点与日用节点分开维护，避免一个人刷 4K 拖垮整条线路。Netflix、Disney+、YouTube 均做过原生 IP 适配。</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">🧩</div>
+          <h3>多协议订阅</h3>
+          <p>同一账号可导出 Clash、sing-box、Shadowrocket、V2Ray 格式订阅，路由器、电视盒子、软路由都能直接吃。</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">📱</div>
+          <h3>客户端开箱即用</h3>
+          <p>Windows 与 macOS 提供带订阅管理的一体客户端，规则、DNS、分流配置默认调好，不用自己抄 YAML。</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">🛠️</div>
+          <h3>故障响应快</h3>
+          <p>节点异常会在公告栏标注调整时间，工单平均 12 分钟内首次回复，付款后 5 分钟内自动开通。</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">💳</div>
+          <h3>短周期可退可换</h3>
+          <p>支持月付起步，新用户先跑 7 天再做决定。有效期内的设备额度可以按需升级，不用重新买一份。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section class="section soft">
+    <div class="container">
+      <div class="stats" data-reveal>
+        <div><b>28ms</b><span>香港专线平均延迟</span></div>
+        <div><b>99.2%</b><span>近 30 天节点可用率</span></div>
+        <div><b>486M</b><span>晚高峰实测下行（Mbps）</span></div>
+        <div><b>12min</b><span>工单首次响应中位数</span></div>
+      </div>
+      <p class="center small muted mt-2">以上数据来自编辑部自建测试环境，仅代表测试时段的表现，实际体验与本地运营商、接入设备有关。</p>
+    </div>
+  </section>
+
+  <!-- 节点预览 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Nodes</span>
+        <h2>热门节点分组一览</h2>
+        <p>节点会随线路调度调整，下表为编辑部常用分组，完整清单以客户端订阅为准。</p>
+      </div>
+      <div class="table-wrap" data-reveal>
+        <table>
+          <thead>
+            <tr>
+              <th>分组</th><th>落地地区</th><th>线路类型</th><th>典型延迟</th><th>晚高峰可用度</th><th>推荐场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>HK-Premium</td><td>香港</td><td><span class="tag">IEPL 专线</span></td><td>18–35ms</td>
+              <td><span class="bar-mini"><i style="width:96%"></i></span>96%</td><td>网页、办公、直播</td>
+            </tr>
+            <tr>
+              <td>JP-Premium</td><td>日本东京</td><td><span class="tag">IEPL 专线</span></td><td>35–55ms</td>
+              <td><span class="bar-mini"><i style="width:94%"></i></span>94%</td><td>游戏、日区流媒体</td>
+            </tr>
+            <tr>
+              <td>SG-Premium</td><td>新加坡</td><td><span class="tag blue">BGP 中转</span></td><td>45–70ms</td>
+              <td><span class="bar-mini"><i style="width:91%"></i></span>91%</td><td>东南亚业务、多区备线</td>
+            </tr>
+            <tr>
+              <td>US-WEST</td><td>美国洛杉矶</td><td><span class="tag blue">CN2 优化</span></td><td>130–180ms</td>
+              <td><span class="bar-mini"><i style="width:88%"></i></span>88%</td><td>美区账号、开发调试</td>
+            </tr>
+            <tr>
+              <td>Stream-Plus</td><td>多地区</td><td><span class="tag green">原生 IP</span></td><td>40–90ms</td>
+              <td><span class="bar-mini"><i style="width:93%"></i></span>93%</td><td>流媒体 4K、杜比</td>
+            </tr>
+            <tr>
+              <td>Game-Low</td><td>香港 / 东京</td><td><span class="tag gray">低延迟优先</span></td><td>22–48ms</td>
+              <td><span class="bar-mini"><i style="width:90%"></i></span>90%</td><td>联机对战、Steam</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="center mt-3"><a class="btn btn-outline btn-sm" href="speedtest.html">查看完整测速方法与样本</a></p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="ad-banner-wide" data-reveal>
+      <p class="ad-title">年付方案叠加邀请返利，平均每月不到一杯咖啡</p>
+      <p>如果你已经确定长期使用，年付比月付省下的比例最高可达 45%。</p>
+      <a class="btn btn-primary" href="pricing.html">对比全部套餐</a>
+    </div>
+  </div>
+
+  <!-- 套餐概览 -->
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Pricing</span>
+        <h2>套餐怎么选才不浪费</h2>
+        <p>轻度用户按月付最灵活，重度用户直接年付；不确定就先买最短周期。</p>
+      </div>
+      <div class="plans">
+        <div class="plan" data-reveal>
+          <h3>轻量体验</h3>
+          <p class="plan-sub">偶尔查资料、看视频的轻度用户</p>
+          <div class="price"><span class="cur">¥</span><span class="num">9</span><span class="per">/月起</span></div>
+          <p class="save">月付无压力</p>
+          <ul>
+            <li>60GB 月流量</li>
+            <li>2 台设备在线</li>
+            <li>常规中转节点</li>
+            <li>标准工单支持</li>
+            <li class="off">IEPL 专线分组</li>
+          </ul>
+          <a href="pricing.html" class="btn btn-ghost btn-sm btn-block">了解详情</a>
+        </div>
+        <div class="plan featured" data-reveal>
+          <span class="plan-badge">最多人选择</span>
+          <h3>标准加速</h3>
+          <p class="plan-sub">日常办公、追剧、查资料的稳定选择</p>
+          <div class="price"><span class="cur">¥</span><span class="num">25</span><span class="per">/月起</span></div>
+          <p class="save">年付立省 40%</p>
+          <ul>
+            <li>200GB 月流量</li>
+            <li>5 台设备在线</li>
+            <li>全部节点分组</li>
+            <li>IEPL 专线可用</li>
+            <li>流媒体分组</li>
+          </ul>
+          <a href="pricing.html" class="btn btn-primary btn-sm btn-block">立即开通</a>
+        </div>
+        <div class="plan" data-reveal>
+          <h3>极速畅享</h3>
+          <p class="plan-sub">4K 重度用户、家庭多设备共用</p>
+          <div class="price"><span class="cur">¥</span><span class="num">45</span><span class="per">/月起</span></div>
+          <p class="save">年付立省 42%</p>
+          <ul>
+            <li>600GB 月流量</li>
+            <li>8 台设备在线</li>
+            <li>专线 + 流媒体优先</li>
+            <li>工单优先队列</li>
+            <li>不限速</li>
+          </ul>
+          <a href="pricing.html" class="btn btn-ghost btn-sm btn-block">了解详情</a>
+        </div>
+        <div class="plan" data-reveal>
+          <h3>团队共享</h3>
+          <p class="plan-sub">小团队、工作室、跨境办公</p>
+          <div class="price"><span class="cur">¥</span><span class="num">88</span><span class="per">/月起</span></div>
+          <p class="save">按人分摊更低</p>
+          <ul>
+            <li>1.5TB 月流量</li>
+            <li>15 台设备在线</li>
+            <li>独立子账号</li>
+            <li>专属技术对接</li>
+            <li>可开电子发票</li>
+          </ul>
+          <a href="pricing.html" class="btn btn-ghost btn-sm btn-block">咨询方案</a>
+        </div>
+      </div>
+      <p class="center small muted mt-3">价格以官方下单页为准，本站仅同步展示，不作为付款凭证。</p>
+    </div>
+  </section>
+
+  <!-- 使用场景 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Use Cases</span>
+        <h2>它到底能帮你解决哪些麻烦</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card" data-reveal>
+          <div class="card-icon">📺</div>
+          <h3>追剧党：4K 不转圈</h3>
+          <p>流媒体分组使用原生 IP，YouTube 4K 与 Netflix 1080P 首帧加载大多在 2 秒内；多设备同看时记得把电视盒子放进专线分组。</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">🎮</div>
+          <h3>玩家：把丢包压下去</h3>
+          <p>Game-Low 分组只跑 UDP 转发，联机时优先保障小包。真正的收益不是降延迟，而是把晚高峰的随机丢包从 3% 压到 0.5% 以内。</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">💼</div>
+          <h3>跨境办公：会议不中断</h3>
+          <p>企业常开的视频会议走专线后抖动明显降低，屏幕共享不再花屏。建议在客户端把会议域名加入直连白名单或专线规则。</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">🗂️</div>
+          <h3>开发者：稳定拉依赖</h3>
+          <p>GitHub、npm、Docker Hub、HuggingFace 走加速后拉包速度稳定，批量下载大模型权重时不容易中途断连。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评测一览 -->
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Review</span>
+        <h2>编辑部打分（满分 10 分）</h2>
+        <p>评分参考了三个月的实际使用记录，以及 40 位测试用户的反馈。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="review" data-reveal>
+          <div class="review-head">
+            <div class="review-name">
+              <span class="review-logo">快</span>
+              <div><b>综合体验</b><span>三个月长期测试</span></div>
+            </div>
+            <div class="score"><b>9.1</b><span>综合得分</span></div>
+          </div>
+          <dl>
+            <dt>速度表现</dt><dd>9.2 / 10</dd>
+            <dt>稳定性</dt><dd>9.0 / 10</dd>
+            <dt>上手难度</dt><dd>9.3 / 10</dd>
+            <dt>性价比</dt><dd>8.8 / 10</dd>
+            <dt>售后响应</dt><dd>9.1 / 10</dd>
+          </dl>
+          <a class="btn btn-ghost btn-sm btn-block" href="review.html">读完整评测</a>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">👍</div>
+          <h3>值得夸的地方</h3>
+          <p>专线分组在晚高峰确实顶得住；订阅格式齐全，软路由玩家不用折腾；付款后自动开通，客服回复不含糊。</p>
+        </div>
+        <div class="card" data-reveal>
+          <div class="card-icon">⚠️</div>
+          <h3>需要提前知道</h3>
+          <p>轻量套餐不含专线；同时在线设备数超限会掉线；流媒体分组在平台风控调整期可能临时失效，需要跟进公告。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新文章 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Articles</span>
+        <h2>最近写的文章</h2>
+        <p>我们把踩过的坑、测出来的数据、能直接照抄的配置都写在这里。</p>
+      </div>
+      <div class="post-list">
+        <article class="post-card" data-reveal>
+          <div class="post-thumb" aria-hidden="true">🧪</div>
+          <div>
+            <h3><a href="articles/article1.html">快鸭加速器实测报告：晚高峰三小时，三条专线各跑了什么数据</a></h3>
+            <p>用 iperf3、ping 与真实下载任务，把香港、东京、新加坡三条专线在 20:00–23:00 的表现摊开对比，包括掉速曲线和丢包分布。</p>
+            <div class="post-meta"><span>实测</span><span>约 4000 字</span><span>2026-11-18</span></div>
+          </div>
+        </article>
+        <article class="post-card" data-reveal>
+          <div class="post-thumb" aria-hidden="true">🧭</div>
+          <div>
+            <h3><a href="articles/article2.html">2026 年加速器怎么选：别再只看“节点数量”和“不限速”</a></h3>
+            <p>从线路类型、超售比例、IP 纯净度到结算方式，拆解那些宣传页不会告诉你的判断标准，附一张可打印的选购清单。</p>
+            <div class="post-meta"><span>选购指南</span><span>约 3500 字</span><span>2026-11-12</span></div>
+          </div>
+        </article>
+        <article class="post-card" data-reveal>
+          <div class="post-thumb" aria-hidden="true">⚙️</div>
+          <div>
+            <h3><a href="articles/article3.html">快鸭加速器从下载到跑通：全平台配置教程（含软路由与电视盒子）</a></h3>
+            <p>Windows、macOS、安卓、iOS、OpenWrt 与 Apple TV 的完整操作路径，附默认分流规则说明和常见导入失败的处理方式。</p>
+            <div class="post-meta"><span>教程</span><span>约 4400 字</span><span>2026-11-06</span></div>
+          </div>
+        </article>
+        <article class="post-card" data-reveal>
+          <div class="post-thumb" aria-hidden="true">🩺</div>
+          <div>
+            <h3><a href="articles/article4.html">加速器常见故障排查手册：连不上、能连但打不开、速度突然变慢</a></h3>
+            <p>按症状分三类的排查流程，从 DNS 污染、MTU 不匹配到订阅拉取失败，每一步都给出可执行的验证命令。</p>
+            <div class="post-meta"><span>排错</span><span>约 3800 字</span><span>2026-10-29</span></div>
+          </div>
+        </article>
+        <article class="post-card" data-reveal>
+          <div class="post-thumb" aria-hidden="true">🌏</div>
+          <div>
+            <h3><a href="articles/article5.html">跨境办公实测：用快鸭加速器开视频会议、传大文件、跑 CI 是什么体验</a></h3>
+            <p>把加速器放进真实工作流：Zoom 会议抖动、Git 拉取耗时、云盘上传速率，以及团队共享订阅的管理方式。</p>
+            <div class="post-meta"><span>场景</span><span>约 3400 字</span><span>2026-10-21</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="center mt-3"><a class="btn btn-outline btn-sm" href="blog.html">进入文章中心</a></p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">FAQ</span>
+        <h2>买之前最常问的五个问题</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>快鸭加速器是什么，和普通 VPN 有什么区别？</summary>
+          <p>它属于订阅制的网络加速服务，客户端把流量转发到海外中转节点。和单一全量 VPN 隧道相比，它提供了多协议订阅、按域名分流、流媒体独立分组，你可以只让需要的流量走加速，其余照常直连。</p>
+        </details>
+        <details>
+          <summary>支持哪些设备？</summary>
+          <p>Windows、macOS、Android、iOS 都有官方客户端；Linux、OpenWrt 软路由、Apple TV、电视盒子可以通过 Clash Meta 或 sing-box 内核导入订阅使用。同一账号默认限制同时在线设备数，超出会导致新设备被踢。</p>
+        </details>
+        <details>
+          <summary>高峰期速度掉得厉害怎么办？</summary>
+          <p>先切到 IEPL 专线分组，再检查本地宽带是否被其他设备占满。客户端开启 URL-Test 自动测速可以减少手动切换；无线连接时尽量使用 5GHz 频段，2.4GHz 在晚高峰本身就容易被邻居干扰。</p>
+        </details>
+        <details>
+          <summary>可以看流媒体吗？</summary>
+          <p>流媒体分组做过原生 IP 适配，但各平台风控策略随时调整，能不能稳定 4K 取决于当期节点状态。稳妥做法是先买月付或试用包实测，跑通再考虑年付。</p>
+        </details>
+        <details>
+          <summary>订阅链接能分享给朋友吗？</summary>
+          <p>订阅链接等同于账号凭证。多人共用会触发设备数限制，严重时会被风控封禁。需要多人使用请选择支持更多在线设备的套餐，或直接开团队方案。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <a class="ad-slot ad-inline" href="tutorial.html" rel="nofollow">
+      <div class="ad-slot-inner">
+        <div>
+          <p class=\"ad-title\">新手别急着重装系统：90% 的“连不上”其实是订阅没刷新</p>
+          <p>先看这篇 5 分钟排查顺序，再决定要不要找客服。</p>
+        </div>
+        <span class="btn btn-outline btn-sm">查看教程</span>
+      </div>
+    </a>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-logo" aria-hidden="true">快</span><span>快鸭加速器</span></a>
+        <p>一个专注网络加速器实测与排错的信息站。我们不生产节点，只把线路的真实表现写清楚，让你少花冤枉钱。</p>
+        <p class="small">联系邮箱：service@qkuaikuaiya.cn</p>
+      </div>
+      <div>
+        <p class="col-title">产品</p>
+        <ul>
+          <li><a href="pricing.html">套餐价格</a></li>
+          <li><a href="speedtest.html">线路实测</a></li>
+          <li><a href="review.html">使用评测</a></li>
+          <li><a href="tutorial.html">配置教程</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">内容</p>
+        <ul>
+          <li><a href="blog.html">全部文章</a></li>
+          <li><a href="articles/article3.html">全平台配置</a></li>
+          <li><a href="articles/article4.html">故障排查</a></li>
+          <li><a href="articles/article2.html">选购指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">关于</p>
+        <ul>
+          <li><a href="contact.html">联系我们</a></li>
+          <li><a href="contact.html#disclaimer">免责声明</a></li>
+          <li><a href="sitemap.xml">网站地图</a></li>
+          <li><a href="robots.txt">Robots</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> 快鸭加速器 · qkuaikuaiya.cn</span>
+      <span>本站内容为实测与经验整理，产品价格与可用性以官方页面为准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="cta-bar">
+  <div><strong>还在犹豫？</strong><span> 7 天试用包先跑一遍自己的常用网站再说。</span></div>
+  <a class="btn btn-primary" href="pricing.html">看看试用包</a>
+</div>
+
+<aside class="float-ad" aria-label="浮动推广">
+  <button class="float-ad-close" aria-label="关闭">×</button>
+  <b>今日延迟榜已更新</b>
+  <p>香港专线 28ms，东京 41ms，实时数据见测速页。</p>
+  <a class="btn btn-primary btn-sm btn-block" href="speedtest.html">去看看</a>
+</aside>
+
+<!-- 弹窗广告：Clash 机场推荐 -->
+<div class="popup-mask" aria-hidden="true"></div>
+<div class="popup-ad" id="popupAd" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-hidden="true">
+  <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+  <span class="popup-ad-label">广告</span>
+  <div class="popup-stack">
+    <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+      <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+      <picture><source srcset="images/popup-ad.webp" type="image/webp"><img fetchpriority="high" class="popup-image" src="images/popup-ad.jpg" alt="Clash 机场推荐广告" decoding="async" width="420" height="384"></picture>
+    </a>
+    <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
