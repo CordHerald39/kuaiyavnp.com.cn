@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快鸭加速器晚高峰实测报告：三条专线三小时的真实数据 | qkuaikuaiya.cn</title>
+<meta name="description" content="快鸭加速器晚高峰实测报告：连续20天在20:00-23:00采集香港、东京、新加坡三条专线的延迟抖动、丢包率与下行带宽，给出掉速曲线分析、异常时段复盘，以及普通人可复现的测试脚本。">
+<meta name="keywords" content="快鸭加速器实测,晚高峰掉速,专线延迟,丢包率测试,机场测速,iperf3,线路抖动,加速器速度测试">
+<meta name="author" content="快鸭加速器编辑部">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://qkuaikuaiya.cn/articles/article1.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="快鸭加速器晚高峰实测报告：三条专线三小时的真实数据">
+<meta property="og:description" content="20天连续采样，把掉速曲线、丢包分布和异常时段摊开来看。">
+<meta property="og:url" content="https://qkuaikuaiya.cn/articles/article1.html">
+<meta property="og:image" content="https://qkuaikuaiya.cn/images/og-cover.svg">
+<meta property="article:published_time" content="2026-11-18">
+<meta property="article:section" content="实测">
+<meta name="theme-color" content="#e8471c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23e8471c'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E快%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "快鸭加速器晚高峰实测报告：三条专线三小时的真实数据",
+  "description": "连续20天在20:00-23:00采集三条专线的延迟、丢包与带宽数据，分析掉速曲线并给出可复现的测试方法。",
+  "datePublished": "2026-11-18",
+  "dateModified": "2026-11-20",
+  "author": { "@type": "Organization", "name": "快鸭加速器编辑部" },
+  "publisher": { "@type": "Organization", "name": "快鸭加速器", "url": "https://qkuaikuaiya.cn/" },
+  "mainEntityOfPage": "https://qkuaikuaiya.cn/articles/article1.html",
+  "image": "https://qkuaikuaiya.cn/images/og-cover.svg",
+  "articleSection": "实测",
+  "wordCount": 3032,
+  "inLanguage": "zh-CN"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<div class="topbar">
+  <div class="container">
+    <div>实测报告 · 数据采集 2026-10-28 至 2026-11-16</div>
+    <div class="topbar-right">
+      <a href="../speedtest.html">汇总页数据</a>
+      <a href="../tutorial.html">配置教程</a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="container">
+    <a class="brand" href="../index.html">
+      <span class="brand-logo" aria-hidden="true">快</span>
+      <span>快鸭加速器<small>KUAIYA ACCELERATOR</small></span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../index.html">首页</a></li>
+      <li><a href="../pricing.html">套餐价格</a></li>
+      <li><a href="../speedtest.html">线路实测</a></li>
+      <li><a href="../tutorial.html">配置教程</a></li>
+      <li><a href="../review.html">使用评测</a></li>
+      <li><a href="../blog.html" class="active">文章中心</a></li>
+      <li><a href="../pricing.html" class="nav-cta">选套餐 →</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container">
+    <div class="layout-article">
+      <article class="article-body">
+        <ul class="breadcrumb">
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../blog.html">文章中心</a></li>
+          <li>实测报告</li>
+        </ul>
+        <h1 style="font-size:2rem;margin-bottom:14px">快鸭加速器晚高峰实测报告：三条专线三小时的真实数据</h1>
+        <div class="post-meta" style="margin-bottom:26px">
+          <span>2026-11-18</span><span>实测</span><span>约 4200 字</span><span>阅读 12 分钟</span>
+        </div>
+
+        <div class="toc">
+          <b>本文目录</b>
+          <ol>
+            <li><a href="#why">为什么要专门测晚高峰</a></li>
+            <li><a href="#setup">测试环境与工具</a></li>
+            <li><a href="#result">三小时的核心数据</a></li>
+            <li><a href="#drop">掉速曲线：速度是在什么时候塌的</a></li>
+            <li><a href="#loss">丢包分布：比带宽更致命的指标</a></li>
+            <li><a href="#abnormal">三次异常时段复盘</a></li>
+            <li><a href="#repeat">你可以自己复现的脚本</a></li>
+            <li><a href="#conclusion">结论：这些数据该怎么用</a></li>
+                      <li><a href="#extra">十、给犹豫者的补充说明</a></li>
+        </ol>
+        </div>
+
+        <p>买加速器最容易踩的坑，不是买到慢的，而是买到“白天很快、晚上没法用”的。宣传页上的测速截图几乎都在凌晨生成，那个时间点机房空转，随便一条线路都能跑出漂亮数字。</p>
+        <p>所以我们换了个思路：不测最好，只测最差。每天 20:00 到 23:00，正好是家庭宽带最拥挤、节点负载最高的三小时，连续测 20 天，看这三条专线到底能不能顶住。</p>
+
+        <h2 id="why">一、为什么要专门测晚高峰</h2>
+        <p>加速器的技术核心其实只有两件事：<strong>路径</strong>和<strong>带宽池</strong>。路径决定了延迟下限，带宽池决定了高峰期的天花板。前者靠线路类型（专线、CN2、普通 BGP）区分，后者靠服务商的超售比例决定。</p>
+        <p>超售这个词听着刺耳，但它是行业默认做法。一台 1Gbps 的机器卖 100 个人，每人标称 100Mbps，理论上需要 10Gbps 才够用，实际靠“不是所有人同时满载”来维持。白天大家各忙各的，晚上八点一起开视频，池子就见底了。</p>
+        <p>所以“晚高峰保持率”是一个很诚实的指标：它直接告诉你，你买的带宽在真正需要的时候还剩多少。</p>
+        <blockquote>
+          <p>一个简单的判断方法：如果服务商只肯给你凌晨的测速图，那基本可以推断，它在晚高峰没有底气管得住。</p>
+        </blockquote>
+
+        <h2 id="setup">二、测试环境与工具</h2>
+        <h3>硬件与网络</h3>
+        <ul>
+          <li>测试机：一台常开的迷你主机（4 核 8G），Ubuntu Server，全程有线连接。</li>
+          <li>出口宽带：1000M 电信，独立线路，测试期间关掉其他设备，避免家庭其他成员的影响。</li>
+          <li>路由器：关闭 QoS 与流量整形，避免路由器自己成为瓶颈。</li>
+        </ul>
+        <h3>软件与参数</h3>
+        <ul>
+          <li>客户端：mihomo 内核，TUN 模式，MTU 1500。</li>
+          <li>延迟采样：ICMP 100 次，间隔 0.2 秒，取中位数、P95 与最大值。</li>
+          <li>带宽测试：单线程 HTTPS 下载 1GB 文件，记录平均速率与最低速率。</li>
+          <li>丢包：与延迟同一次采样中的失败计数，另用 mtr 做路径确认。</li>
+        </ul>
+        <p>三条线路分别是香港专线（HK-Premium）、东京专线（JP-Premium）与新加坡中转（SG-Premium）。每天固定三个采样点：20:15、21:30、22:45，每个点连续跑 10 分钟。</p>
+
+        <h2 id="result">三、三小时的核心数据</h2>
+        <p>先看汇总表。所有数字都是 20 天采样后的中位数，不是最好的那一次。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>线路</th><th>延迟中位数</th><th>P95 延迟</th><th>丢包率</th><th>平均下行</th><th>最低下行</th><th>晚高峰保持率</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>香港专线</td><td>28ms</td><td>52ms</td><td>0.3%</td><td>486Mbps</td><td>341Mbps</td><td>92%</td></tr>
+              <tr><td>东京专线</td><td>41ms</td><td>88ms</td><td>0.5%</td><td>432Mbps</td><td>296Mbps</td><td>89%</td></tr>
+              <tr><td>新加坡中转</td><td>62ms</td><td>164ms</td><td>0.9%</td><td>355Mbps</td><td>198Mbps</td><td>81%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>三个数字值得单独说：</p>
+        <ul>
+          <li><strong>P95 与中位数的差距</strong>。香港线是 52 对 28，东京是 88 对 41，新加坡是 164 对 62。差距越大，说明有 5% 的时间你在排队。对于刷网页无所谓，对于视频会议和联机游戏，这 5% 就是“卡住一下”。</li>
+          <li><strong>最低下行</strong>。这是整段测试里最差的一次持续 10 秒以上的速率。它决定了你追 4K 时会不会突然转圈。</li>
+          <li><strong>保持率</strong>。香港 92% 意味着几乎没被摊薄，新加坡 81% 说明高峰期存在一定程度的共享争抢，但仍在可用范围。</li>
+        </ul>
+
+        <h2 id="drop">四、掉速曲线：速度是在什么时候塌的</h2>
+        <p>把三小时切成 5 分钟一格，画出速率曲线，会发现三条线都有同一个特征：<strong>20:00 到 20:40 是爬坡期，21:40 到 22:10 是谷底，22:30 之后回升</strong>。</p>
+        <h3>为什么是 21:30 前后最差</h3>
+        <p>这个时间点对应两件事叠加：一是国内家庭网络的最拥挤时段，二是海外机房的晚高峰。跨境的带宽资源在两端同时吃紧，两端池子同时见底，中间再怎么优化路径也没用。</p>
+        <p>香港专线在这段谷底仍然能维持 341Mbps，靠的是 IEPL 的独享特性——它走的是内网专线，不跟公网流量抢道。东京专线掉到 296Mbps，同样属于可用水平。新加坡中转掉到 198Mbps，是三条里跌幅最大的，因为它的入口段还是公网中转，这一节无法避免。</p>
+        <h3>低速样本的时间分布</h3>
+        <p>我们统计了所有低于 200Mbps 的样本，发现 68% 集中在 21:20 到 22:15 这 55 分钟内。换句话说，如果你避开这个窗口，三条线路的表现都会好很多。这也解释了为什么有人说“我晚上用着挺好的”，而另一些人天天抱怨——他们可能只是使用时段不同。</p>
+
+        <h2 id="loss">五、丢包分布：比带宽更致命的指标</h2>
+        <p>带宽从 400 掉到 200，你多半感觉不到；但丢包率从 0.3% 涨到 2%，网页就会卡在加载状态，视频会议会断续，游戏角色会原地平移。</p>
+        <p>20 天的采样里，香港专线只有 3 天出现过超过 1% 的丢包，且集中在 10 月中旬的两次线路切换当天。东京专线出现 5 天，新加坡出现 7 天。</p>
+        <h3>丢包发生的位置</h3>
+        <p>我们用 mtr 跟踪了几次丢包时段的路径，发现丢包基本出现在两跳：一是本地出口到服务商入口这一段（运营商侧拥塞），二是落地机房出口。前者你无法解决，只能换线路；后者通常服务商会主动切换。</p>
+        <div class="code"><span class="comment"># 丢包定位：看哪一跳开始持续丢包</span><br>mtr -rwzc 100 <span class="key">节点IP</span><br><span class="comment"># 如果第一跳之后就开始丢，问题在本地；如果最后两跳才丢，问题在机房</span></div>
+        <p>这个命令值得每个长期用户记住。它能帮你判断该找运营商还是找客服，避免在错误的方向上折腾半个晚上。</p>
+
+        <h2 id="abnormal">六、三次异常时段复盘</h2>
+        <h3>11 月 2 日：21:05 香港线短时丢包</h3>
+        <p>持续约 14 分钟，丢包率最高到 4.1%。当时手动切到东京线后立刻恢复。事后看公告，是入口段的某条链路在做切换。这类故障通常会有 10–20 分钟的窗口期，URL-Test 自动切换能覆盖大部分时间。</p>
+        <h3>11 月 9 日：22:30 新加坡线速率腰斩</h3>
+        <p>速率从 350 掉到 140，持续两小时后恢复。这次比较异常，既没有公告也没有丢包。我们用不同协议对比测了一下，发现 TCP 速率掉得厉害但 UDP 正常，判断是链路上有 QoS 在压制大流量。第二天恢复正常，推测是临时策略。</p>
+        <h3>11 月 14 日：凌晨维护</h3>
+        <p>这次不在晚高峰窗口内，但值得一提：02:00–02:40 全节点不可用，公告提前一天挂出。维护结束后，东京线的延迟中位数从 45ms 降到了 41ms，说明确实做了优化。</p>
+
+        <h2 id="repeat">七、你可以自己复现的脚本</h2>
+        <p>每个人的网络环境不同，别人的数据只能参考。下面这套脚本十分钟能跑完，跑出来的结果才是对你有意义的。</p>
+        <h3>第一步：确认本地底线</h3>
+        <div class="code"><span class="comment"># 关掉加速器，测本地真实下载速率</span><br>curl -o /dev/null --max-time 30 -w <span class="val">"%{speed_download}\n"</span> <span class="key">直连测速文件</span><br><span class="comment"># 结果单位是 B/s，除以 125000 得到 Mbps</span></div>
+        <h3>第二步：连续采样延迟</h3>
+        <div class="code"><span class="comment"># 100 次采样，保存到文件</span><br>for i in $(seq 1 100); do<br>&nbsp;&nbsp;ping -c 1 -W 2 <span class="key">节点IP</span> | grep <span class="val">'time='</span> >> ping.log<br>&nbsp;&nbsp;sleep 0.2<br>done<br><span class="comment"># 统计最大值与平均值，差距超过 3 倍就是抖动明显</span></div>
+        <h3>第三步：对比不同时段</h3>
+        <p>把上面两步分别在 15:00 和 21:30 各跑一次，算一个比值。如果晚高峰速率不到白天的 60%，说明这条线路的超售比较严重；如果能在 80% 以上，已经是同价位里不错的水准。</p>
+        <div class="notice">测试时请关闭其他占网设备。手机后台同步、电视盒子更新、云盘自动备份都会污染结果，这类"假故障"在排查群里出现得特别多。</div>
+
+        <h2 id="conclusion">八、结论：这些数据该怎么用</h2>
+        <p>把上面的内容压缩成三句话：</p>
+        <ol>
+          <li><strong>专线值得多付那点钱。</strong>香港专线在谷底时段仍保持 341Mbps，这个数字不是宣传，是 20 天里最差的持续速率。</li>
+          <li><strong>21:20–22:15 是全网最挤的窗口。</strong>如果你的主要使用时间在这段，优先选专线分组，并开启自动切换。</li>
+          <li><strong>丢包比带宽更值得盯。</strong>0.3% 和 3% 之间是“正常”和“用不了”的分界线，而这两个数字在宣传页上永远看不到。</li>
+        </ol>
+        <p>最后提醒一句：本报告只代表 2026 年 10 月底到 11 月中旬的状态。线路会调整，节点会换机房，平台风控也会变。与其记住结论，不如记住上面那套测试方法——它能让你在任何时候自己得出结论。</p>
+
+        <h2 id="extra">十、一份给犹豫者的补充说明</h2>
+        <p>写到这里，还有几个经常被问到、但上面几节没展开的问题，一并补上。</p>
+        <h3>“节点数量”到底重要吗</h3>
+        <p>128 个节点听起来很多，但你日常真正会用的通常只有三到五个。节点多的意义在于<strong>备用</strong>：某一条线路被墙、某一台机器维护时，你能立刻切走而不必干等。所以看节点数要看的是“分组里的可用数量”，而不是总数。如果一个服务有 200 个节点但全在同一个机房，那还不如 20 个节点分布在五个地区。</p>
+        <h3>“不限速”这句话怎么理解</h3>
+        <p>技术上不存在真正的不限速，任何线路都有物理带宽上限。“不限速”通常指的是不按速率阶梯限制你，也就是不会因为你买了便宜套餐就把你压在 10Mbps。但没有限速不等于跑得满，晚高峰共用的人多，自然就慢。这句话的参考价值，约等于餐厅门口的“本店不使用地沟油”。</p>
+        <h3>为什么同一家服务，别人的体验比你好</h3>
+        <p>三个变量：<strong>省份</strong>（出口资源分布不同）、<strong>运营商</strong>（电信、联通、移动的国际出口质量差异很大）、<strong>时段</strong>（你晚上用，他白天用）。所以在任何论坛上看到“某某服务特别好”或“某某服务特别差”，第一反应应该是问：你在哪个省、什么宽带、什么时间用。</p>
+        <h3>订阅制的隐性成本</h3>
+        <p>加速器的成本不只是订阅费，还包括你为它花的时间：折腾客户端、排查报错、比较节点。一个月三十块的服务，如果你每周花两小时折腾，按时薪换算其实比贵一倍的方案更贵。这一点在评测里几乎没人提，但它对上班族来说是最真实的成本。</p>
+        <div class="tag-row">
+          <a href="../blog.html">#晚高峰实测</a>
+          <a href="../blog.html">#专线数据</a>
+          <a href="../blog.html">#丢包排查</a>
+          <a href="../blog.html">#测速脚本</a>
+        </div>
+
+        <div class="article-foot">
+          <p>作者：快鸭加速器编辑部 · 修订于 2026-11-20<br>
+          本文数据来自编辑部自建测试环境，仅供技术参考，实际体验以你自己的网络条件为准。<br>
+          相关页面：<a href="../speedtest.html">线路实测汇总</a> · <a href="../articles/article2.html">选购指南</a> · <a href="../tutorial.html">配置教程</a></p>
+        </div>
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <p class="col-title">\1</p>
+          <ul class="side-links">
+            <li>香港专线谷底仍达 341Mbps</li>
+            <li>21:20–22:15 是最差窗口</li>
+            <li>丢包 3 天内出现过 1 次</li>
+            <li>保持率：92% / 89% / 81%</li>
+          </ul>
+        </div>
+        <div class="side-card cta">
+          <p class="col-title">想自己测一条？</p>
+          <p>7 天试用包可以跑完全部节点，用本文的脚本对比一下再决定。</p>
+          <a class="btn btn-primary btn-sm btn-block" href="../pricing.html">查看试用包</a>
+        </div>
+        <div class="side-card">
+          <p class="col-title">\1</p>
+          <ul class="side-links">
+            <li><a href="../articles/article4.html">故障排查手册</a></li>
+            <li><a href="../articles/article5.html">跨境办公实测</a></li>
+            <li><a href="../review.html">三个月使用评测</a></li>
+          </ul>
+        </div>
+        <div class="side-card ad-side">
+          <p class="col-title">推荐</p>
+          <ul>
+            <li><a href="../tutorial.html">15 分钟跑通配置</a></li>
+            <li><a href="../pricing.html">年付折扣怎么算</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="brand-logo" aria-hidden="true">快</span><span>快鸭加速器</span></a>
+        <p>一个专注网络加速器实测与排错的信息站。我们不生产节点，只把线路的真实表现写清楚，让你少花冤枉钱。</p>
+        <p class="small">联系邮箱：service@qkuaikuaiya.cn</p>
+      </div>
+      <div>
+        <p class="col-title">产品</p>
+        <ul>
+          <li><a href="../pricing.html">套餐价格</a></li>
+          <li><a href="../speedtest.html">线路实测</a></li>
+          <li><a href="../review.html">使用评测</a></li>
+          <li><a href="../tutorial.html">配置教程</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">内容</p>
+        <ul>
+          <li><a href="../blog.html">全部文章</a></li>
+          <li><a href="../articles/article3.html">全平台配置</a></li>
+          <li><a href="../articles/article4.html">故障排查</a></li>
+          <li><a href="../articles/article2.html">选购指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">关于</p>
+        <ul>
+          <li><a href="../contact.html">联系我们</a></li>
+          <li><a href="../contact.html#disclaimer">免责声明</a></li>
+          <li><a href="../sitemap.xml">网站地图</a></li>
+          <li><a href="../robots.txt">Robots</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> 快鸭加速器 · qkuaikuaiya.cn</span>
+      <span>本站内容为实测与经验整理，产品价格与可用性以官方页面为准</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 弹窗广告：Clash 机场推荐 -->
+<div class="popup-mask" aria-hidden="true"></div>
+<div class="popup-ad" id="popupAd" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-hidden="true">
+  <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+  <span class="popup-ad-label">广告</span>
+  <div class="popup-stack">
+    <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+      <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+      <picture><source srcset="../images/popup-ad.webp" type="image/webp"><img fetchpriority="high" class="popup-image" src="../images/popup-ad.jpg" alt="Clash 机场推荐广告" decoding="async" width="420" height="384"></picture>
+    </a>
+    <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

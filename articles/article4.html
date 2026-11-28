@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加速器故障排查手册：连不上、能连但打不开、速度变慢怎么修 | qkuaikuaiya.cn</title>
+<meta name="description" content="加速器常见故障排查手册：按“连不上”“能连但打不开”“速度突然变慢”“频繁掉线”四类症状给出排查顺序与验证命令，覆盖DNS污染、MTU不匹配、订阅失败、设备超限等高频原因。">
+<meta name="keywords" content="加速器连不上,能连上打不开网页,DNS污染,MTU设置,订阅更新失败,加速器掉线,代理排错,快鸭加速器报错">
+<meta name="author" content="快鸭加速器编辑部">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://qkuaikuaiya.cn/articles/article4.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="加速器常见故障排查手册">
+<meta property="og:description" content="四类症状、一套顺序、每条都有验证命令。">
+<meta property="og:url" content="https://qkuaikuaiya.cn/articles/article4.html">
+<meta property="og:image" content="https://qkuaikuaiya.cn/images/og-cover.svg">
+<meta property="article:published_time" content="2026-10-29">
+<meta property="article:section" content="排错">
+<meta name="theme-color" content="#e8471c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23e8471c'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E快%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "加速器常见故障排查手册：连不上、能连但打不开、速度突然变慢",
+  "description": "按症状分类的排查流程，覆盖 DNS 污染、MTU 不匹配、订阅拉取失败与设备超限等高频原因。",
+  "datePublished": "2026-10-29",
+  "dateModified": "2026-11-10",
+  "author": { "@type": "Organization", "name": "快鸭加速器编辑部" },
+  "publisher": { "@type": "Organization", "name": "快鸭加速器", "url": "https://qkuaikuaiya.cn/" },
+  "mainEntityOfPage": "https://qkuaikuaiya.cn/articles/article4.html",
+  "image": "https://qkuaikuaiya.cn/images/og-cover.svg",
+  "articleSection": "排错",
+  "wordCount": 2801,
+  "inLanguage": "zh-CN"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<div class="topbar">
+  <div class="container">
+    <div>排错手册 · 覆盖 Windows / macOS / 安卓 / iOS / 软路由</div>
+    <div class="topbar-right">
+      <a href="../tutorial.html">配置教程</a>
+      <a href="../speedtest.html">测速方法</a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="container">
+    <a class="brand" href="../index.html">
+      <span class="brand-logo" aria-hidden="true">快</span>
+      <span>快鸭加速器<small>KUAIYA ACCELERATOR</small></span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../index.html">首页</a></li>
+      <li><a href="../pricing.html">套餐价格</a></li>
+      <li><a href="../speedtest.html">线路实测</a></li>
+      <li><a href="../tutorial.html">配置教程</a></li>
+      <li><a href="../review.html">使用评测</a></li>
+      <li><a href="../blog.html" class="active">文章中心</a></li>
+      <li><a href="../pricing.html" class="nav-cta">选套餐 →</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container">
+    <div class="layout-article">
+      <article class="article-body">
+        <ul class="breadcrumb">
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../blog.html">文章中心</a></li>
+          <li>排错</li>
+        </ul>
+        <h1 style="font-size:2rem;margin-bottom:14px">加速器常见故障排查手册：连不上、能连但打不开、速度突然变慢</h1>
+        <div class="post-meta" style="margin-bottom:26px">
+          <span>2026-10-29</span><span>排错</span><span>约 4000 字</span><span>阅读 12 分钟</span>
+        </div>
+
+        <div class="toc">
+          <b>本文目录</b>
+          <ol>
+            <li><a href="#rule">排查的基本原则：先分层，再动手</a></li>
+            <li><a href="#s1">症状一：完全连不上</a></li>
+            <li><a href="#s2">症状二：能连上，但网页打不开</a></li>
+            <li><a href="#s3">症状三：速度突然变慢</a></li>
+            <li><a href="#s4">症状四：用一会儿就掉线</a></li>
+            <li><a href="#table">症状与原因对照表</a></li>
+            <li><a href="#log">需要提交日志时，怎么取</a></li>
+            <li><a href="#never">四种越修越糟的操作</a></li>
+          </ol>
+        </div>
+
+        <h2 id="rule">一、排查的基本原则：先分层，再动手</h2>
+        <p>大部分人在出问题时，会随机试：换节点、重装、重启路由器、换手机……试了半小时，问题也许碰巧好了，但你永远不知道是哪一步起的作用。下次再遇到还得重来。</p>
+        <p>正确做法是分层。加速器这条链路大概能分成五层：</p>
+        <ol>
+          <li><strong>本地网络</strong>：宽带本身通不通</li>
+          <li><strong>客户端进程</strong>：内核是否在跑、配置是否加载</li>
+          <li><strong>代理通道</strong>：能不能连上节点</li>
+          <li><strong>DNS 解析</strong>：域名能不能解析成正确地址</li>
+          <li><strong>目标服务</strong>：对方网站是否在限制你</li>
+        </ol>
+        <p>从下往上验证，每层用一条命令确认。哪一层断了，就在那一层解决，不要跳。</p>
+
+        <h2 id="s1">二、症状一：完全连不上</h2>
+        <h3>第一步：确认本地网络</h3>
+        <p>关掉加速器，打开任意国内网站。如果国内网站也打不开，问题根本不在加速器。</p>
+        <div class="code"><span class="comment"># 检查本地网关是否可达</span><br>ping 192.168.1.1<br><span class="comment"># 检查公网是否可达</span><br>ping 223.5.5.5</div>
+        <p>第二条命令超时，说明宽带断网或 DNS 出错；两条都通，说明本地没问题，继续往下。</p>
+
+        <h3>第二步：确认客户端在跑</h3>
+        <p>Windows 看任务管理器里是否有内核进程；macOS 看活动监视器。如果进程在但界面显示未连接，多半是端口被占用。</p>
+        <div class="code"><span class="comment"># Windows：看 7890 端口是否被占用</span><br>netstat -ano | findstr :7890<br><span class="comment"># macOS / Linux</span><br>lsof -i :7890</div>
+        <p>如果有两个进程占用同一个端口，关掉多余的那个。<strong>同时开两个代理软件是最常见的“连不上”原因</strong>，而且两边都会报错，很容易误导你去修错的那一个。</p>
+
+        <h3>第三步：确认节点可达</h3>
+        <p>直接 ping 节点 IP。注意很多服务端禁 ICMP，ping 不通不代表节点不可用，要用 TCP 探测：</p>
+        <div class="code"><span class="comment"># 探测节点端口是否可连（替换 IP 与端口）</span><br>Test-NetConnection <span class="key">节点IP</span> -Port <span class="key">443</span><br><span class="comment"># macOS / Linux</span><br>nc -vz <span class="key">节点IP</span> <span class="key">443</span></div>
+        <p>连不上说明通道断了：换节点、刷新订阅、看公告。连得上但客户端仍报错，问题在配置或认证，继续第四步。</p>
+
+        <h3>第四步：检查时间与订阅</h3>
+        <p>系统时间偏差超过两分钟会直接导致 TLS 失败；订阅过期或链接失效会返回 404。这两项五分钟能查完，却经常被跳过。</p>
+
+        <h2 id="s2">三、症状二：能连上，但网页打不开</h2>
+        <p>这是最高频的问题，原因通常只有三个：DNS 污染、代理模式错误、MTU 不匹配。</p>
+        <h3>原因 A：DNS 被污染</h3>
+        <p>本地运营商返回了错误的解析结果，客户端拿着错误 IP 去连，自然连不上。验证方法：分别用本地 DNS 和公共 DNS 解析同一个域名。</p>
+        <div class="code">nslookup <span class="key">example.com</span><br>nslookup <span class="key">example.com</span> 223.5.5.5<br><span class="comment"># 两次结果差异很大 → 本地 DNS 被污染或缓存错误</span></div>
+        <p>处理办法：在客户端开启 DNS 覆写，或改用 DoH。注意不要同时开着两个 DNS 服务，容易互相覆盖。</p>
+
+        <h3>原因 B：代理模式错误</h3>
+        <p>“全局模式”和“规则模式”搞反，会出现两种相反的现象：</p>
+        <ul>
+          <li>开了全局，国内网站也走代理，速度暴跌甚至打不开。</li>
+          <li>以为开了规则，其实规则文件没加载，所有流量直连，境外网站自然打不开。</li>
+        </ul>
+        <p>验证方法：在客户端日志里找是否有 <code>match Rule</code> 之类的记录；或者访问一个国内站点，看客户端连接面板里有没有对应的流量经过。</p>
+
+        <h3>原因 C：MTU 不匹配</h3>
+        <p>表现很典型：能加载页面框架，但图片、视频加载到一半卡住；或者某些站点正常、某些站点全部超时。TCP 握手成功，大包被丢弃。</p>
+        <div class="code"><span class="comment"># 逐步探测可用的最大包大小</span><br>ping -f -l 1472 <span class="key">目标IP</span><br><span class="comment"># 提示“需要拆分数据包”就逐步减小 1472 → 1452 → 1420</span><br><span class="comment"># 找到不报错的数值后，+28 即为合适的 MTU</span></div>
+        <p>TUN 默认 MTU 常设为 9000，在部分链路上会直接导致大包丢失，改成 1500 甚至 1400 往往立刻恢复。</p>
+
+        <h3>原因 D：目标站点的风控</h3>
+        <p>如果只有某个特定网站打不开，其他都正常，那不是你的配置问题。对方识别到数据中心 IP，返回拒绝页面。换流媒体分组或换落地地区即可。</p>
+
+        <h2 id="s3">四、症状三：速度突然变慢</h2>
+        <h3>先分清是“掉速”还是“一直慢”</h3>
+        <ul>
+          <li><strong>一直慢</strong>：从第一天就慢，可能是本地宽带上限、节点选择错误、协议开销过大。</li>
+          <li><strong>突然变慢</strong>：之前很快，某天开始变慢，通常是线路拥塞、节点调整、本地网络变化。</li>
+        </ul>
+        <h3>三步定位</h3>
+        <div class="steps">
+          <div class="step"><h3>测本地底线</h3><p>关掉加速器测一次下载。如果本地只有 80Mbps，节点再快也跑不出 300Mbps。</p></div>
+          <div class="step"><h3>换节点对比</h3><p>同一时段分别测三个不同地区的节点。如果全都慢，问题在本地或协议；只有一个慢，换掉即可。</p></div>
+          <div class="step"><h3>换协议对比</h3><p>把 TUN 换成系统代理，或者换一个客户端内核再测。协议开销能解释 10%–30% 的差距，差距更大就不是协议问题。</p></div>
+        </div>
+        <h3>常见误解</h3>
+        <p>“带宽 300M 的套餐，下载应该 300MB/s”——单位错了。300Mbps 换算成下载软件的显示单位是 37.5MB/s 左右。这个换算错误每年都能看到有人在群里吵半天。</p>
+
+        <h2 id="s4">五、症状四：用一会儿就掉线</h2>
+        <h3>设备数超限</h3>
+        <p>最常见的原因。同一账号在超过额度数量的设备上登录，服务端会踢掉最早的连接。表现为“用着用着突然断，重连又好了，过一会儿再断”。</p>
+        <p>检查方法：在后台看在线设备列表，把不用的设备手动下线。软路由 + 手机 + 电脑 + 平板，很容易超过 5 台。</p>
+        <h3>系统省电策略</h3>
+        <p>安卓与 iOS 在息屏后会限制后台网络，客户端被系统冻结，连接自然中断。把客户端加入电池白名单。Windows 笔记本的“节能模式”也会限制网卡，拔掉电源后速度骤降是正常现象。</p>
+        <h3>路由器会话数限制</h3>
+        <p>老式家用路由器 NAT 会话表很小，同时开大量连接（例如 BT 下载、多人游戏）会把表占满，新连接建立失败。重启路由器可临时缓解，长期方案是换设备或限制并发。</p>
+
+        <h2 id="table">六、症状与原因对照表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>现象</th><th>概率最高的原因</th><th>验证方式</th><th>处理</th></tr></thead>
+            <tbody>
+              <tr><td>连不上，日志报 TLS 失败</td><td>系统时间不同步</td><td>比对网络时间</td><td>开启自动同步</td></tr>
+              <tr><td>连不上，端口探测不通</td><td>节点故障或订阅过期</td><td>nc / Test-NetConnection</td><td>更换节点、刷新订阅</td></tr>
+              <tr><td>能连上但全部打不开</td><td>DNS 污染</td><td>nslookup 对比</td><td>开启 DoH 或 DNS 覆写</td></tr>
+              <tr><td>部分站点超时</td><td>MTU 不匹配</td><td>ping -f -l</td><td>MTU 调到 1500 / 1400</td></tr>
+              <tr><td>只有某网站打不开</td><td>目标站风控</td><td>换分组对比</td><td>切换流媒体分组</td></tr>
+              <tr><td>速度周期性跌落</td><td>晚高峰拥塞</td><td>分时段测速</td><td>切专线分组</td></tr>
+              <tr><td>周期性掉线</td><td>设备数超限</td><td>后台在线列表</td><td>下线闲置设备或升档</td></tr>
+              <tr><td>息屏后断连</td><td>系统省电策略</td><td>前台对比</td><td>加入电池白名单</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="log">七、需要提交日志时，怎么取</h2>
+        <p>如果前面几步都没解决，就要带着日志找客服。多数客户端都能导出日志，注意两点：</p>
+        <ul>
+          <li><strong>取问题发生时间段的日志</strong>，不要导出全部。</li>
+          <li><strong>删掉订阅链接</strong>。日志里通常会明文记录订阅地址，那等于你的账号。</li>
+        </ul>
+        <p>同时附上：设备型号、系统版本、客户端与内核版本、运营商与地区、问题开始时间、是否换节点后恢复。这几项写清楚，通常一轮就能定位。</p>
+
+        <h2 id="never">八、四种越修越糟的操作</h2>
+        <ol>
+          <li><strong>同时安装多个代理软件并全部开启。</strong>端口冲突，两边都报错，你会去修错的那一个。</li>
+          <li><strong>看到 DNS 问题就关掉 IPv6。</strong>有时确实有效，但更多时候会把问题转移到别处，尤其是需要 IPv6 的网站。</li>
+          <li><strong>把 MTU 直接改成 9000。</strong>局域网理论上支持，跨境链路上会被分片丢弃，反而更慢。</li>
+          <li><strong>一有问题就重装系统。</strong>真正的原因通常在配置里，重装只解决了你还没找到的证据。</li>
+        </ol>
+        <p>排查这件事的核心不是记住结论，而是养成“先分层、再验证”的习惯。下次遇到新问题，你也能自己推出来。</p>
+
+        <h3>补充：三个容易被忽略的细节</h3>
+        <p><strong>其一，节点名里的地区不等于出口地区。</strong>很多中转节点标着“日本”，实际落地在美国，只是从日本中转。判断方法还是看出口 IP 的归属地，而不是看名字。名字只代表入口，出口才是你访问网站时的身份。</p>
+        <p><strong>其二，延迟低不等于体验好。</strong>一条 15ms 但抖动 60ms 的线路，用起来比 40ms 稳定如一的线路难受得多。刷网页感觉不出来，开会和打游戏差别就很明显。所以测速时至少三次采样，看最大延迟，而不是只看第一次的结果。</p>
+        <p><strong>其三，更换运营商比更换服务商更有效。</strong>很多“某节点一直很慢”的问题，根源在本地运营商的国际出口拥塞。电信晚高峰拥堵时，同样的节点在联通宽带上可能完全正常。如果你有条件，用手机热点做一次对比测试，五分钟就能确认是不是运营商的问题。</p>
+        <p>这三个细节看起来零散，但它们在排查时能省下的时间，比任何一份官方 FAQ 都多。</p>
+        <div class="tag-row">
+          <a href="../blog.html">#故障排查</a>
+          <a href="../blog.html">#DNS污染</a>
+          <a href="../blog.html">#MTU</a>
+          <a href="../blog.html">#掉线</a>
+          <a href="../blog.html">#日志</a>
+        </div>
+
+        <div class="article-foot">
+          <p>作者：快鸭加速器编辑部 · 修订于 2026-11-10<br>
+          命令示例适用于常见系统版本，若你的系统不支持某个参数，请查阅对应文档。<br>
+          相关页面：<a href="../articles/article3.html">全平台配置教程</a> · <a href="../tutorial.html">精简教程</a> · <a href="../contact.html">反馈问题</a></p>
+        </div>
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <p class="col-title">\1</p>
+          <ul class="side-links">
+            <li><a href="#s1">完全连不上</a></li>
+            <li><a href="#s2">能连但打不开</a></li>
+            <li><a href="#s3">速度突然变慢</a></li>
+            <li><a href="#s4">用一会儿就掉线</a></li>
+          </ul>
+        </div>
+        <div class="side-card cta">
+          <p class="col-title">\1</p>
+          <p>把日志和现象发给我们，工作日 24 小时内回复。</p>
+          <a class="btn btn-primary btn-sm btn-block" href="../contact.html">提交反馈</a>
+        </div>
+        <div class="side-card">
+          <p class="col-title">\1</p>
+          <ul class="side-links">
+            <li><a href="../articles/article3.html">全平台配置教程</a></li>
+            <li><a href="../articles/article1.html">晚高峰实测报告</a></li>
+            <li><a href="../articles/article5.html">跨境办公实测</a></li>
+          </ul>
+        </div>
+        <div class="side-card ad-side">
+          <p class="col-title">推荐</p>
+          <ul>
+            <li><a href="../speedtest.html">自测线路的三个命令</a></li>
+            <li><a href="../pricing.html">套餐与设备额度</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="brand-logo" aria-hidden="true">快</span><span>快鸭加速器</span></a>
+        <p>一个专注网络加速器实测与排错的信息站。我们不生产节点，只把线路的真实表现写清楚，让你少花冤枉钱。</p>
+        <p class="small">联系邮箱：service@qkuaikuaiya.cn</p>
+      </div>
+      <div>
+        <p class="col-title">产品</p>
+        <ul>
+          <li><a href="../pricing.html">套餐价格</a></li>
+          <li><a href="../speedtest.html">线路实测</a></li>
+          <li><a href="../review.html">使用评测</a></li>
+          <li><a href="../tutorial.html">配置教程</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">内容</p>
+        <ul>
+          <li><a href="../blog.html">全部文章</a></li>
+          <li><a href="../articles/article3.html">全平台配置</a></li>
+          <li><a href="../articles/article4.html">故障排查</a></li>
+          <li><a href="../articles/article2.html">选购指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">关于</p>
+        <ul>
+          <li><a href="../contact.html">联系我们</a></li>
+          <li><a href="../contact.html#disclaimer">免责声明</a></li>
+          <li><a href="../sitemap.xml">网站地图</a></li>
+          <li><a href="../robots.txt">Robots</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> 快鸭加速器 · qkuaikuaiya.cn</span>
+      <span>本站内容为实测与经验整理，产品价格与可用性以官方页面为准</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 弹窗广告：Clash 机场推荐 -->
+<div class="popup-mask" aria-hidden="true"></div>
+<div class="popup-ad" id="popupAd" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-hidden="true">
+  <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+  <span class="popup-ad-label">广告</span>
+  <div class="popup-stack">
+    <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+      <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+      <picture><source srcset="../images/popup-ad.webp" type="image/webp"><img fetchpriority="high" class="popup-image" src="../images/popup-ad.jpg" alt="Clash 机场推荐广告" decoding="async" width="420" height="384"></picture>
+    </a>
+    <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

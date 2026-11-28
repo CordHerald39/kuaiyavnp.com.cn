@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="快鸭加速器 品牌主图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1d24"/>
+      <stop offset="0.55" stop-color="#242832"/>
+      <stop offset="1" stop-color="#3a2418"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8a5c"/>
+      <stop offset="1" stop-color="#e8471c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.2" cy="0.15" r="0.7">
+      <stop offset="0" stop-color="#ff6a3d" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="1">
+    <path d="M0 500 L1200 300"/><path d="M0 560 L1200 360"/><path d="M0 620 L1200 420"/>
+  </g>
+  <g transform="translate(96 108)">
+    <rect x="0" y="0" width="96" height="96" rx="26" fill="url(#brand)"/>
+    <text x="48" y="66" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="700" fill="#ffffff" text-anchor="middle">快</text>
+  </g>
+  <text x="88" y="300" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="76" font-weight="700" fill="#ffffff">快鸭加速器</text>
+  <text x="90" y="360" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="30" fill="#c9cdd6">qkuaikuaiya.cn · 线路实测 · 配置教程 · 问题排查</text>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="24" fill="#ffb69f">
+    <text x="90" y="440">IEPL 专线 · 流媒体解锁 · 全平台客户端 · 工单秒回</text>
+  </g>
+  <g transform="translate(760 240)" opacity="0.95">
+    <circle cx="120" cy="120" r="118" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <circle cx="120" cy="120" r="86" fill="none" stroke="#ff8a5c" stroke-opacity="0.5" stroke-width="2"/>
+    <path d="M120 40 L200 200 L120 168 L40 200 Z" fill="url(#brand)" opacity="0.9"/>
+  </g>
+</svg>

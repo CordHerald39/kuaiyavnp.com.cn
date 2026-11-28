@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快鸭加速器全平台配置教程：Windows/macOS/安卓/iOS/软路由/电视盒子</title>
+<meta name="description" content="快鸭加速器全平台配置教程长文：从订阅链接获取、客户端选择、导入步骤、分流规则到软路由与电视盒子接入，六个平台逐步说明并标注“做完应该看到什么现象”。">
+<meta name="keywords" content="快鸭加速器教程,订阅导入,Clash Verge,sing-box,Shadowrocket,OpenWrt,OpenClash,mihomo,电视盒子加速,分流规则">
+<meta name="author" content="快鸭加速器编辑部">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://qkuaikuaiya.cn/articles/article3.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="快鸭加速器全平台配置教程（含软路由与电视盒子）">
+<meta property="og:description" content="六个平台的完整路径，每一步都写了该看到什么。">
+<meta property="og:url" content="https://qkuaikuaiya.cn/articles/article3.html">
+<meta property="og:image" content="https://qkuaikuaiya.cn/images/og-cover.svg">
+<meta property="article:published_time" content="2026-11-06">
+<meta property="article:section" content="教程">
+<meta name="theme-color" content="#e8471c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23e8471c'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E快%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "快鸭加速器从下载到跑通：全平台配置教程（含软路由与电视盒子）",
+  "description": "Windows、macOS、安卓、iOS、OpenWrt、Apple TV 六个平台的订阅导入、代理模式与分流规则配置。",
+  "datePublished": "2026-11-06",
+  "dateModified": "2026-11-14",
+  "author": { "@type": "Organization", "name": "快鸭加速器编辑部" },
+  "publisher": { "@type": "Organization", "name": "快鸭加速器", "url": "https://qkuaikuaiya.cn/" },
+  "mainEntityOfPage": "https://qkuaikuaiya.cn/articles/article3.html",
+  "image": "https://qkuaikuaiya.cn/images/og-cover.svg",
+  "articleSection": "教程",
+  "wordCount": 2975,
+  "inLanguage": "zh-CN"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<div class="topbar">
+  <div class="container">
+    <div>教程 · 客户端版本适用至 2026 年 11 月</div>
+    <div class="topbar-right">
+      <a href="../tutorial.html">精简版教程</a>
+      <a href="../articles/article4.html">排错手册</a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="container">
+    <a class="brand" href="../index.html">
+      <span class="brand-logo" aria-hidden="true">快</span>
+      <span>快鸭加速器<small>KUAIYA ACCELERATOR</small></span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../index.html">首页</a></li>
+      <li><a href="../pricing.html">套餐价格</a></li>
+      <li><a href="../speedtest.html">线路实测</a></li>
+      <li><a href="../tutorial.html" class="active">配置教程</a></li>
+      <li><a href="../review.html">使用评测</a></li>
+      <li><a href="../blog.html">文章中心</a></li>
+      <li><a href="../pricing.html" class="nav-cta">选套餐 →</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="container">
+    <div class="layout-article">
+      <article class="article-body">
+        <ul class="breadcrumb">
+          <li><a href="../index.html">首页</a></li>
+          <li><a href="../blog.html">文章中心</a></li>
+          <li>教程</li>
+        </ul>
+        <h1 style="font-size:2rem;margin-bottom:14px">快鸭加速器从下载到跑通：全平台配置教程（含软路由与电视盒子）</h1>
+        <div class="post-meta" style="margin-bottom:26px">
+          <span>2026-11-06</span><span>教程</span><span>约 4600 字</span><span>阅读 14 分钟</span>
+        </div>
+
+        <div class="toc">
+          <b>本文目录</b>
+          <ol>
+            <li><a href="#pre">开箱准备：三件必须先确认的事</a></li>
+            <li><a href="#windows">Windows：从导入到 TUN</a></li>
+            <li><a href="#mac">macOS：Apple 芯片注意事项</a></li>
+            <li><a href="#android">安卓：避开商店阉割版</a></li>
+            <li><a href="#ios">iOS：外区账号与配置模式</a></li>
+            <li><a href="#router">OpenWrt：OpenClash 与 mihomo</a></li>
+            <li><a href="#tv">电视盒子与 Apple TV</a></li>
+            <li><a href="#rules">分流规则：三条就够用</a></li>
+            <li><a href="#check">跑通后的验收清单</a></li>
+          </ol>
+        </div>
+
+        <p>这篇教程的写法有点啰嗦，因为它针对的是一个具体问题：大部分人在某一步“看不出来对不对”，然后就在错误的状态下继续往下走，最后问题越堆越多。</p>
+        <p>所以每一步我都会写两句话：<strong>做完应该看到什么</strong>，以及<strong>做错会看到什么</strong>。你只要对着看，就能确定这一步是不是真的成功了。</p>
+
+        <h2 id="pre">一、开箱准备：三件必须先确认的事</h2>
+        <p class="step-title">1. 订阅链接</p>
+        <p>登录后台，找到“Clash 订阅”或“sing-box 订阅”，复制完整链接。两条建议：</p>
+        <ul>
+          <li>先复制到一个私密笔记里保存，别直接贴在聊天窗口。</li>
+          <li>确认链接末尾没有多余空格或换行，粘贴时特别容易被带上。</li>
+        </ul>
+        <p>做完应该看到：链接以 <code>https://</code> 开头，中间有一长串字符，没有空格。<br>做错会看到：导入时报“格式错误”“无法解析”，九成是多了空格，或者复制了网页上的省略号。</p>
+
+        <p class="step-title">2. 系统时间</p>
+        <p>TLS 握手对时间敏感，偏差超过两分钟就会失败。Windows 设置 → 时间和语言 → 立即同步；macOS 系统设置 → 通用 → 日期与时间 → 自动设置。</p>
+        <p>做完应该看到：时间显示“已同步”。<br>做错会看到：节点显示延迟正常，但任何网页都打不开，日志里出现大量 <code>tls handshake failed</code>。</p>
+
+        <p class="step-title">3. 关掉其他代理</p>
+        <p>检查系统托盘和任务管理器，确认没有其他代理软件在跑。两个程序抢同一个端口，结果是谁也连不上，而报错信息往往指向错误的一方。</p>
+
+        <h2 id="windows">二、Windows：从导入到 TUN</h2>
+        <h3>选哪个客户端</h3>
+        <p>官方一体客户端适合“装完就用”；Clash Verge Rev 适合要自定义规则的人。两者可以共存，但不要同时运行。</p>
+        <h3>导入订阅</h3>
+        <p>打开客户端 → 配置 → 新建 → 从 URL 导入 → 粘贴链接 → 确定 → 点击新出现的配置卡片 → 更新。</p>
+        <p>做完应该看到：节点列表出现分组，例如 <em>HK-Premium</em>、<em>JP-Premium</em>、<em>Stream-Plus</em>，延迟列开始跳动。<br>做错会看到：列表为空，或只有“DIRECT / REJECT”两个默认策略，说明订阅格式与内核不匹配。</p>
+
+        <h3>开启系统代理</h3>
+        <p>设置 → 系统代理 → 打开；模式选“规则”。</p>
+        <p>做完应该看到：任务栏图标变色，浏览器访问国内网站速度不变，访问境外网站可以打开。<br>做错会看到：国内网站也变慢，说明误开了全局模式；或者全部打不开，说明 DNS 或规则文件有问题。</p>
+
+        <div class="code"><span class="comment"># 验证出口 IP 是否已经切换</span><br>curl -s https://ipinfo.io/json<br><span class="comment"># 看 country 字段，应该是节点所在地区</span></div>
+
+        <h3>什么时候需要 TUN</h3>
+        <p>以下三种情况必须开 TUN：游戏客户端不走系统代理、Docker/WSL 内部要联网、某些 UWP 应用不受系统代理影响。</p>
+        <p>开启后如果整个网络断开，去设备管理器看是否有带黄色感叹号的虚拟网卡，卸载重装客户端即可恢复。这是驱动没装好，不是账号问题。</p>
+
+        <h2 id="mac">三、macOS：Apple 芯片注意事项</h2>
+        <ol>
+          <li>下载 arm64 版本。用 Rosetta 跑 x86 版本会导致 CPU 占用异常升高。</li>
+          <li>首次启动会请求“网络内容过滤器”权限，必须在系统设置 → 隐私与安全性里允许，否则 TUN 无法建立。</li>
+          <li>导入订阅、更新、开启系统代理，步骤与 Windows 一致。</li>
+          <li>要让终端里的 <code>git</code>、<code>npm</code>、<code>brew</code> 走代理，需要开启 TUN 或增强模式，仅开系统代理对命令行无效。</li>
+        </ol>
+        <p>做完应该看到：菜单栏图标显示已连接，终端执行 <code>curl ipinfo.io</code> 返回境外 IP。<br>做错会看到：Safari 正常但终端仍走本地 IP，说明没开 TUN。</p>
+
+        <h2 id="android">四、安卓：避开商店阉割版</h2>
+        <p>国内应用商店里的同类客户端，很多删掉了订阅导入功能，只保留手动添加节点。这会导致你无法使用服务商提供的分组，所以请从客户端项目的官方发布页下载 APK。</p>
+        <h3>sing-box 内核客户端</h3>
+        <ol>
+          <li>安装后进入“配置” → 新建 → 从链接导入 → 粘贴订阅。</li>
+          <li>回到首页，点“启动”，系统弹出 VPN 授权，选择“允许”。</li>
+          <li>在“路由”里确认模式为“规则”，不要选“全局”。</li>
+        </ol>
+        <h3>v2rayNG</h3>
+        <ol>
+          <li>右上角 “+” → “从剪贴板导入订阅”。</li>
+          <li>点击订阅分组右侧菜单 → “更新订阅”。</li>
+          <li>选择节点 → 底部圆形按钮启动。</li>
+        </ol>
+        <p>做完应该看到：状态栏出现钥匙或 VPN 图标，浏览器能打开境外站点。<br>做错会看到：开关打开后立刻自动关闭，通常是系统限制了后台，需要把客户端加入“电池免优化”白名单。</p>
+
+        <h2 id="ios">五、iOS：外区账号与配置模式</h2>
+        <p>最常卡住的一步是下载客户端：相关应用不上架国区 App Store，需要外区 Apple ID。这一步涉及账号注册与支付方式，建议使用正规渠道获取的账号，不要购买来路不明的共享账号。</p>
+        <h3>Shadowrocket 配置步骤</h3>
+        <ol>
+          <li>首页右上角 “+” → 类型选择 “Subscribe” → 粘贴订阅地址 → 保存。</li>
+          <li>在列表里点击该订阅项，进入配置页，点击“更新”，等待节点下载。</li>
+          <li>返回首页，把“全局路由”改为“配置”，即规则模式。</li>
+          <li>打开顶部开关，系统会请求添加 VPN 配置，必须允许。</li>
+        </ol>
+        <p>做完应该看到：状态栏出现 “VPN” 标识，节点列表可以切换。<br>做错会看到：开关瞬间弹回，或提示“配置无效”，通常是同时安装了其他 VPN 应用，或手机开启了“低数据模式”限制了网络扩展。</p>
+        <h3>关于耗电</h3>
+        <p>iOS 上长时间开启 VPN，耗电会比平时高 10%–20%。如果觉得明显，可以在“路由”里开启“按需连接”，只在特定网络下启用。</p>
+
+        <h2 id="router">六、OpenWrt：OpenClash 与 mihomo</h2>
+        <p>软路由接管后，家里所有设备都按分流规则走，这是最省心的方案，但对新手不太友好。推荐 <strong>OpenClash</strong>（图形界面成熟）或 <strong>nikki/mihomo</strong>（更轻量）。</p>
+        <h3>关键设置</h3>
+        <ul>
+          <li><strong>运行模式</strong>：Fake-IP 增强。Redir-Host 在新版内核里兼容性变差，容易出现部分站点打不开。</li>
+          <li><strong>DNS</strong>：使用插件内置的 DNS 服务，并开启“禁止大陆 DNS 解析”，减少污染。</li>
+          <li><strong>绕过中国大陆 IP</strong>：关闭。规则里已经有 GEOIP,CN,DIRECT，再开这个会双重判断，反而拖慢。</li>
+          <li><strong>订阅自动更新</strong>：设为每天一次，节点调整后能及时生效。</li>
+        </ul>
+        <div class="code"><span class="comment"># 在软路由上确认 DNS 是否被劫持</span><br>nslookup google.com 223.5.5.5<br><span class="comment"># 正常应返回多个境外地址；若返回明显错误的地址，说明被污染</span><br>nslookup google.com 127.0.0.1<br><span class="comment"># 应该由本地内核返回 Fake-IP（198.18.x.x 段）</span></div>
+        <p>做完应该看到：任意设备连接 Wi-Fi 后自动生效，无需单独安装客户端。<br>做错会看到：全部设备断网，通常是 DNS 端口写错，或规则文件没有加载成功。先关掉插件恢复上网，再排查配置。</p>
+
+        <h2 id="tv">七、电视盒子与 Apple TV</h2>
+        <p>电视设备的性能有限，加载 128 个节点会让界面卡顿，建议只保留常用分组。</p>
+        <ul>
+          <li><strong>Apple TV</strong>：安装对应客户端后填入订阅，选择规则模式。遥控器操作比较费劲，可以先在 iPhone 上配置好再同步。</li>
+          <li><strong>安卓电视盒子</strong>：装安卓版客户端，开机自启，加入电池白名单（电视盒子通常没有这个限制，但部分定制系统会杀后台）。</li>
+          <li><strong>可选方案</strong>：如果软路由已经接管，电视盒子不需要单独配置，连 Wi-Fi 即可。</li>
+        </ul>
+        <p>做完应该看到：电视上的流媒体可以打开，画质可以切到 4K。<br>做错会看到：能打开页面但视频缓冲极慢，通常是电视连的是 2.4GHz 频段，或节点带宽不足。</p>
+
+        <h2 id="rules">八、分流规则：三条就够用</h2>
+        <p>默认规则通常已经覆盖大部分场景。需要自定义时，加三条就能解决绝大多数需求：</p>
+        <div class="code">rules:<br>&nbsp;&nbsp;- DOMAIN-SUFFIX,<span class="key">company.com</span>,<span class="val">DIRECT</span><br>&nbsp;&nbsp;- DOMAIN-KEYWORD,<span class="key">netflix</span>,<span class="val">Stream-Plus</span><br>&nbsp;&nbsp;- IP-CIDR,<span class="key">192.168.0.0/16</span>,<span class="val">DIRECT</span>,no-resolve</div>
+        <ul>
+          <li>第一条：公司内网或本地服务走直连，避免绕一圈反而更慢。</li>
+          <li>第二条：指定流媒体走独立分组，不影响日常节点。</li>
+          <li>第三条：局域网不解析，恢复打印机和 NAS 的访问。</li>
+        </ul>
+        <p>顺序很关键：规则从上往下匹配，第一条命中即停止。所以“指定直连”的规则要写在“全部走代理”之前。</p>
+
+        <h2 id="check">九、跑通后的验收清单</h2>
+        <div class="steps">
+          <div class="step"><h3>出口 IP 已切换</h3><p><code>curl ipinfo.io</code> 返回的地区与节点一致，且不是你本地 IP。</p></div>
+          <div class="step"><h3>国内站点正常</h3><p>打开国内视频、电商网站，速度与直连无异。如果变慢，检查是否误开全局。</p></div>
+          <div class="step"><h3>DNS 无泄漏</h3><p>访问 DNS 泄漏检测页面，解析服务器应为节点所在地区，而非本地运营商。</p></div>
+          <div class="step"><h3>局域网仍可访问</h3><p>打印机、NAS、投屏功能正常。若失效，补一条私有网段直连规则。</p></div>
+          <div class="step"><h3>订阅可自动更新</h3><p>手动点一次更新，确认节点变化能同步。设为每小时或每天自动更新。</p></div>
+        </div>
+        <div class="notice">如果这五项都过了，配置就算完成。之后遇到问题，先回来对照清单，再看<a href="../articles/article4.html">排错手册</a>，比直接问客服快得多。</div>
+
+        <h3>补充：三个容易被忽略的细节</h3>
+        <p><strong>其一，节点名里的地区不等于出口地区。</strong>很多中转节点标着“日本”，实际落地在美国，只是从日本中转。判断方法还是看出口 IP 的归属地，而不是看名字。名字只代表入口，出口才是你访问网站时的身份。</p>
+        <p><strong>其二，延迟低不等于体验好。</strong>一条 15ms 但抖动 60ms 的线路，用起来比 40ms 稳定如一的线路难受得多。刷网页感觉不出来，开会和打游戏差别就很明显。所以测速时至少三次采样，看最大延迟，而不是只看第一次的结果。</p>
+        <p><strong>其三，更换运营商比更换服务商更有效。</strong>很多“某节点一直很慢”的问题，根源在本地运营商的国际出口拥塞。电信晚高峰拥堵时，同样的节点在联通宽带上可能完全正常。如果你有条件，用手机热点做一次对比测试，五分钟就能确认是不是运营商的问题。</p>
+        <p>这三个细节看起来零散，但它们在排查时能省下的时间，比任何一份官方 FAQ 都多。</p>
+        <div class="tag-row">
+          <a href="../blog.html">#全平台配置</a>
+          <a href="../blog.html">#订阅导入</a>
+          <a href="../blog.html">#软路由</a>
+          <a href="../blog.html">#电视盒子</a>
+          <a href="../blog.html">#分流规则</a>
+        </div>
+
+        <div class="article-foot">
+          <p>作者：快鸭加速器编辑部 · 修订于 2026-11-14<br>
+          客户端版本迭代较快，若界面与本文不符，以客户端当前版本为准。<br>
+          相关页面：<a href="../tutorial.html">精简版教程速查</a> · <a href="../articles/article4.html">故障排查手册</a> · <a href="../speedtest.html">线路实测</a></p>
+        </div>
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <p class="col-title">\1</p>
+          <ul class="side-links">
+            <li>订阅链接带空格 → 导入失败</li>
+            <li>系统时间不同步 → TLS 失败</li>
+            <li>没开 TUN → 终端不生效</li>
+          </ul>
+        </div>
+        <div class="side-card cta">
+          <p class="col-title">先试用再折腾</p>
+          <p>试用包可以跑完全部节点，配置跑通了再买长期套餐。</p>
+          <a class="btn btn-primary btn-sm btn-block" href="../pricing.html">查看试用包</a>
+        </div>
+        <div class="side-card">
+          <p class="col-title">\1</p>
+          <ul class="side-links">
+            <li><a href="../articles/article4.html">故障排查手册</a></li>
+            <li><a href="../articles/article1.html">晚高峰实测报告</a></li>
+            <li><a href="../articles/article2.html">选购指南</a></li>
+          </ul>
+        </div>
+        <div class="side-card ad-side">
+          <p class="col-title">推荐</p>
+          <ul>
+            <li><a href="../speedtest.html">自测线路好坏</a></li>
+            <li><a href="../review.html">三个月评测</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html"><span class="brand-logo" aria-hidden="true">快</span><span>快鸭加速器</span></a>
+        <p>一个专注网络加速器实测与排错的信息站。我们不生产节点，只把线路的真实表现写清楚，让你少花冤枉钱。</p>
+        <p class="small">联系邮箱：service@qkuaikuaiya.cn</p>
+      </div>
+      <div>
+        <p class="col-title">产品</p>
+        <ul>
+          <li><a href="../pricing.html">套餐价格</a></li>
+          <li><a href="../speedtest.html">线路实测</a></li>
+          <li><a href="../review.html">使用评测</a></li>
+          <li><a href="../tutorial.html">配置教程</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">内容</p>
+        <ul>
+          <li><a href="../blog.html">全部文章</a></li>
+          <li><a href="../articles/article3.html">全平台配置</a></li>
+          <li><a href="../articles/article4.html">故障排查</a></li>
+          <li><a href="../articles/article2.html">选购指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">关于</p>
+        <ul>
+          <li><a href="../contact.html">联系我们</a></li>
+          <li><a href="../contact.html#disclaimer">免责声明</a></li>
+          <li><a href="../sitemap.xml">网站地图</a></li>
+          <li><a href="../robots.txt">Robots</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> 快鸭加速器 · qkuaikuaiya.cn</span>
+      <span>本站内容为实测与经验整理，产品价格与可用性以官方页面为准</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 弹窗广告：Clash 机场推荐 -->
+<div class="popup-mask" aria-hidden="true"></div>
+<div class="popup-ad" id="popupAd" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-hidden="true">
+  <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+  <span class="popup-ad-label">广告</span>
+  <div class="popup-stack">
+    <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+      <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+      <picture><source srcset="../images/popup-ad.webp" type="image/webp"><img fetchpriority="high" class="popup-image" src="../images/popup-ad.jpg" alt="Clash 机场推荐广告" decoding="async" width="420" height="384"></picture>
+    </a>
+    <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

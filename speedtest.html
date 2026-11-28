@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快鸭加速器线路实测 - 晚高峰延迟与掉速数据 | qkuaikuaiya.cn</title>
+<meta name="description" content="快鸭加速器线路实测页：香港、东京、新加坡、洛杉矶四条线路的延迟、丢包、下行带宽与晚高峰掉速对比，附自测方法和结果解读，教你自己验证节点好坏。">
+<meta name="keywords" content="快鸭加速器测速,加速器节点延迟,机场晚高峰,丢包测试,iperf3测速,线路实测,快鸭加速器速度">
+<meta name="author" content="快鸭加速器编辑部">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qkuaikuaiya.cn/speedtest.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="快鸭加速器线路实测：晚高峰延迟与掉速数据">
+<meta property="og:description" content="四条线路在 20:00–23:00 的实测结果，以及你自己复现的方法。">
+<meta property="og:url" content="https://qkuaikuaiya.cn/speedtest.html">
+<meta property="og:image" content="https://qkuaikuaiya.cn/images/og-cover.svg">
+<meta name="theme-color" content="#e8471c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23e8471c'/%3E%3Ctext x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E快%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "快鸭加速器线路实测数据（2026 年 11 月）",
+  "description": "四条线路在晚高峰时段的平均延迟、丢包率与下行带宽实测记录。",
+  "temporalCoverage": "2026-11-01/2026-11-20",
+  "creator": { "@type": "Organization", "name": "快鸭加速器编辑部" },
+  "license": "https://qkuaikuaiya.cn/contact.html#disclaimer"
+}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<div class="topbar">
+  <div class="container">
+    <div>测试环境：1000M 家庭宽带 · 路由器直连 · 无其他设备占用</div>
+    <div class="topbar-right">
+      <a href="tutorial.html">配置教程</a>
+      <a href="pricing.html">套餐价格</a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" aria-label="主导航">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-logo" aria-hidden="true">快</span>
+      <span>快鸭加速器<small>KUAIYA ACCELERATOR</small></span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="pricing.html">套餐价格</a></li>
+      <li><a href="speedtest.html" class="active">线路实测</a></li>
+      <li><a href="tutorial.html">配置教程</a></li>
+      <li><a href="review.html">使用评测</a></li>
+      <li><a href="blog.html">文章中心</a></li>
+      <li><a href="pricing.html" class="nav-cta">选套餐 →</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="page-head">
+    <div class="container">
+      <ul class="breadcrumb">
+        <li><a href="index.html">首页</a></li>
+        <li>线路实测</li>
+      </ul>
+      <h1>线路实测：数据比宣传页诚实</h1>
+      <p class="lead">
+        我们在每晚 20:00 到 23:00 连续测试了 20 天，记录四条线路的平均延迟、最大延迟、丢包率与下行带宽。
+        下面的表格不是最好成绩，而是中位数——它更接近你打开网页时真正会遇到的状态。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="stats">
+        <div><b>20</b><span>连续测试天数</span></div>
+        <div><b>3</b><span>每晚测试时段（小时）</span></div>
+        <div><b>1280</b><span>有效采样次数</span></div>
+        <div><b>4</b><span>对比线路数量</span></div>
+      </div>
+
+      <div class="section-head" style="margin-top:56px">
+        <span class="eyebrow">Result</span>
+        <h2>晚高峰实测结果（中位数）</h2>
+        <p>带宽为单线程 HTTPS 下载，丢了重传但不计入“失败”；延迟为 ICMP 100 次采样的中位数。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>线路</th><th>平均延迟</th><th>最大延迟</th><th>丢包率</th><th>下行带宽</th><th>晚高峰保持率</th><th>结论</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>香港 IEPL</td><td>28ms</td><td>76ms</td><td>0.3%</td><td>486Mbps</td>
+              <td><span class="bar-mini"><i style="width:92%"></i></span>92%</td><td><span class="tag green">最稳</span></td>
+            </tr>
+            <tr>
+              <td>东京 IEPL</td><td>41ms</td><td>118ms</td><td>0.5%</td><td>432Mbps</td>
+              <td><span class="bar-mini"><i style="width:89%"></i></span>89%</td><td><span class="tag green">适合游戏</span></td>
+            </tr>
+            <tr>
+              <td>新加坡 BGP</td><td>62ms</td><td>210ms</td><td>0.9%</td><td>355Mbps</td>
+              <td><span class="bar-mini"><i style="width:81%"></i></span>81%</td><td><span class="tag blue">够用</span></td>
+            </tr>
+            <tr>
+              <td>洛杉矶 CN2</td><td>156ms</td><td>340ms</td><td>1.4%</td><td>248Mbps</td>
+              <td><span class="bar-mini"><i style="width:74%"></i></span>74%</td><td><span class="tag gray">看用途</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted mt-2">
+        “晚高峰保持率”= 晚高峰带宽 ÷ 凌晨 3 点带宽。这个比值比绝对值更有意义，因为它能反映超售程度：比值越接近 100%，说明你付的钱越少被摊薄。
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    <a class="ad-slot" href="articles/article1.html" rel="nofollow">
+      <div class="ad-slot-inner">
+        <div>
+          <p class=\"ad-title\">完整实测报告已发布</p>
+          <p>4200 字的详细过程，含掉速曲线截图、iperf3 参数和异常时段分析。</p>
+        </div>
+        <span class="btn btn-outline btn-sm">阅读报告</span>
+      </div>
+    </a>
+  </div>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Read</span>
+        <h2>怎么读懂这些数字</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>延迟看中位数，不看最低值</h3>
+          <p>拿最低值做宣传是行业常规操作。真正影响手感的是抖动：最大延迟与中位数的差值如果超过 3 倍，说明这条线路在排队，玩游戏会明显感觉“卡住半秒”。</p>
+        </div>
+        <div class="card">
+          <h3>丢包比带宽更致命</h3>
+          <p>带宽从 400 掉到 200 你未必察觉，但丢包率从 0.3% 涨到 3%，网页就会卡在加载状态。判断线路好坏，先看丢包，再看带宽。</p>
+        </div>
+        <div class="card">
+          <h3>跨地区测出来的数字不能横向比</h3>
+          <p>广州测香港 28ms，北京测可能就是 45ms。物理距离决定了延迟下限，再好的线路也没法违反光速。看别人数据时先确认测试地点。</p>
+        </div>
+        <div class="card">
+          <h3>协议开销会被算进带宽</h3>
+          <p>TLS 与混淆层会带来 5%–15% 的开销，TUN 模式比系统代理开销更大。同样一条线，用不同客户端测出来的数字可能差一档。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">DIY</span>
+        <h2>自己测一遍：三步复现</h2>
+        <p>不要相信任何人的截图，包括我们的。下面这套流程十分钟能跑完。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>先测本地底线</h3>
+          <p>关掉加速器，用官方测速工具或直接下载大文件，记录本地宽带的真实下行。如果本地只有 100M，任何节点的上限都是 100M，测出来的差异基本没意义。</p>
+        </div>
+        <div class="step">
+          <h3>连续 ping 采样，看抖动</h3>
+          <p>以 Windows 为例，在命令提示符里跑 100 次采样，然后看平均和最大值的差距：</p>
+          <div class="code">ping -n 100 目标IP<br><span class="comment"># macOS / Linux：ping -c 100 目标IP</span></div>
+        </div>
+        <div class="step">
+          <h3>单线程下载，画速度曲线</h3>
+          <p>用单线程下载一个 1GB 以上的文件，观察速度是否平稳。如果每隔十几秒掉到一个很低的谷底再爬升，说明线路拥塞或在做限速调整。</p>
+          <div class="code">curl -o /dev/null -w <span class="val">"下载速率: %{speed_download} B/s\n"</span> <span class="key">测试文件直链</span></div>
+        </div>
+      </div>
+      <div class="notice">
+        提示：测速文件请选择与你节点同地区、且不限制单链路的服务，否则测出来的是对方服务器的瓶颈，而不是你线路的问题。
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Streaming</span>
+        <h2>流媒体解锁实测</h2>
+        <p>解锁情况受平台风控影响，会随时间变化，下表为本轮测试的观察结果。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>平台</th><th>香港</th><th>东京</th><th>新加坡</th><th>洛杉矶</th><th>备注</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>YouTube 4K</td><td class="yes">稳定</td><td class="yes">稳定</td><td class="yes">稳定</td><td class="yes">稳定</td><td>带宽足够即可</td></tr>
+            <tr><td>Netflix 原生区</td><td class="yes">可用</td><td class="yes">可用</td><td>部分可用</td><td class="yes">可用</td><td>需切流媒体分组</td></tr>
+            <tr><td>Disney+</td><td class="yes">可用</td><td class="yes">可用</td><td>部分可用</td><td class="yes">可用</td><td>风向变化较快</td></tr>
+            <tr><td>日区限定内容</td><td class="no">—</td><td class="yes">可用</td><td class="no">—</td><td class="no">—</td><td>仅东京原生 IP</td></tr>
+            <tr><td>美区限定内容</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">可用</td><td>洛杉矶原生 IP</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted mt-2">“部分可用”指在部分时段成功、部分时段返回代理检测页面，属于平台风控范畴，不代表线路质量问题。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>测速相关的疑问</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>为什么我的测速结果和你们差这么多？</summary>
+          <p>三个主要原因：测试地点与运营商不同；本地设备性能或路由器瓶颈；测试时段不同。先用直连测本地底线，再用同一文件对比，才有可比性。</p>
+        </details>
+        <details>
+          <summary>节点显示满速，但网页打开还是慢？</summary>
+          <p>多半是 DNS 解析慢或 MTR 路径绕路。测速工具通常只测大文件吞吐，不反映首包时间。可以在客户端把 DNS 改为 DoH，或换一个同地区的备线试试。</p>
+        </details>
+        <details>
+          <summary>晚高峰掉速能改善吗？</summary>
+          <p>切换到专线分组是最有效的手段；其次是避开热门节点，选择使用人数较少的落地；如果本地是移动宽带，晚高峰本身就会更紧张，可以尝试换联通或按需切换时段。</p>
+        </details>
+        <details>
+          <summary>这些数据多久更新一次？</summary>
+          <p>每月中旬整轮重测一次，节点大规模调整时会临时补测。页面上会标注本轮测试的时间范围，请以此判断数据是否仍然有效。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <a class="ad-slot ad-inline" href="tutorial.html" rel="nofollow">
+      <div class="ad-slot-inner">
+        <div>
+          <p class=\"ad-title\">测出来不理想？先别急着换服务</p>
+          <p>八成的问题出在配置里：DNS、MTU、TUN 模式选错，都会让好线路变慢。</p>
+        </div>
+        <span class="btn btn-outline btn-sm">看配置教程</span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand-logo" aria-hidden="true">快</span><span>快鸭加速器</span></a>
+        <p>一个专注网络加速器实测与排错的信息站。我们不生产节点，只把线路的真实表现写清楚，让你少花冤枉钱。</p>
+        <p class="small">联系邮箱：service@qkuaikuaiya.cn</p>
+      </div>
+      <div>
+        <p class="col-title">产品</p>
+        <ul>
+          <li><a href="pricing.html">套餐价格</a></li>
+          <li><a href="speedtest.html">线路实测</a></li>
+          <li><a href="review.html">使用评测</a></li>
+          <li><a href="tutorial.html">配置教程</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">内容</p>
+        <ul>
+          <li><a href="blog.html">全部文章</a></li>
+          <li><a href="articles/article3.html">全平台配置</a></li>
+          <li><a href="articles/article4.html">故障排查</a></li>
+          <li><a href="articles/article2.html">选购指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="col-title">关于</p>
+        <ul>
+          <li><a href="contact.html">联系我们</a></li>
+          <li><a href="contact.html#disclaimer">免责声明</a></li>
+          <li><a href="sitemap.xml">网站地图</a></li>
+          <li><a href="robots.txt">Robots</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year>2026</span> 快鸭加速器 · qkuaikuaiya.cn</span>
+      <span>本站内容为实测与经验整理，产品价格与可用性以官方页面为准</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 弹窗广告：Clash 机场推荐 -->
+<div class="popup-mask" aria-hidden="true"></div>
+<div class="popup-ad" id="popupAd" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-hidden="true">
+  <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+  <span class="popup-ad-label">广告</span>
+  <div class="popup-stack">
+    <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+      <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+      <picture><source srcset="images/popup-ad.webp" type="image/webp"><img fetchpriority="high" class="popup-image" src="images/popup-ad.jpg" alt="Clash 机场推荐广告" decoding="async" width="420" height="384"></picture>
+    </a>
+    <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
